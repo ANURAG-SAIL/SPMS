@@ -24,8 +24,6 @@
             --danger-bg: #fde8e8;
             --success: #27ae60;
             --success-bg: #e3f9e5;
-            --warning-bg: #fef3c7;
-            --warning-text: #92400e;
         }
 
         * {
@@ -46,7 +44,6 @@
             padding-bottom: 90px; 
         }
 
-        /* --- TOP HEADER --- */
         .top-header {
             background-color: var(--primary-navy);
             color: white;
@@ -80,7 +77,6 @@
             justify-content: center; align-items: center; font-weight: 700;
         }
 
-        /* --- NAVIGATION --- */
         .desktop-nav {
             display: none; background: white; border-radius: 30px;
             padding: 6px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
@@ -97,7 +93,6 @@
         .desktop-nav .nav-btn.alert-active { color: var(--danger); }
         .desktop-nav .nav-btn.alert-active.active { background-color: var(--danger); color: white; }
 
-        /* --- MAIN CONTENT CARDS --- */
         .card {
             background: var(--card-bg); border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 20px;
@@ -111,14 +106,12 @@
 
         .card-body { padding: 20px; }
 
-        /* Warning Banner */
         .warning-banner {
             background-color: var(--danger-bg); border-left: 4px solid var(--danger);
             color: #c0392b; padding: 15px; border-radius: 8px; margin-bottom: 20px;
             display: flex; align-items: center; gap: 10px; font-weight: 600;
         }
 
-        /* --- FORMS & INPUTS --- */
         .form-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
         .form-group { display: flex; flex-direction: column; }
 
@@ -145,7 +138,6 @@
             transform: translateY(-50%); color: var(--text-muted);
         }
 
-        /* --- BUTTONS --- */
         .btn {
             padding: 14px 20px; border-radius: 8px; font-size: 16px;
             font-weight: 600; border: none; cursor: pointer;
@@ -164,7 +156,6 @@
             color: var(--text-main); padding: 8px 12px; font-size: 14px; border-radius: 6px;
         }
 
-        /* --- BUCKET / CART UI --- */
         .bucket-box {
             background: #f8fafc; border: 1px dashed var(--secondary-blue);
             border-radius: 8px; padding: 15px; margin-top: 15px; margin-bottom: 20px;
@@ -177,7 +168,6 @@
         .bucket-item:last-child { border-bottom: none; }
         .remove-btn { color: var(--danger); cursor: pointer; font-weight: bold; padding: 5px; }
 
-        /* --- INVENTORY LIST --- */
         .inventory-list { display: flex; flex-direction: column; gap: 12px; }
         .spare-card {
             border: 1px solid var(--border-light); border-radius: 10px;
@@ -198,14 +188,12 @@
         .detail-item span { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; }
         .detail-item strong { color: var(--text-main); }
 
-        /* --- DESKTOP TABLE --- */
         .desktop-table-container { display: none; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
         th { text-align: left; padding: 12px 15px; font-size: 12px; text-transform: uppercase; color: var(--text-muted); border-bottom: 2px solid var(--border-light); }
         td { padding: 15px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
         tr.critical-row { background-color: #fffafa; }
 
-        /* --- MOBILE BOTTOM NAVIGATION --- */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; width: 100%; background: white;
             display: flex; justify-content: space-around; padding: 10px 0;
@@ -221,33 +209,18 @@
         .bottom-nav-btn.alert-active { color: var(--danger); }
         .bottom-nav-btn.alert-active.active { color: var(--danger); }
 
-        /* --- MODALS & TOAST --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(16, 42, 67, 0.6); display: none;
-            justify-content: center; align-items: center; z-index: 1000; padding: 15px;
-        }
-        .modal-overlay.active { display: flex; }
-        .modal-content {
-            background: white; width: 100%; max-width: 500px;
-            border-radius: 15px; max-height: 90vh; overflow-y: auto;
-        }
-        .modal-header { padding: 20px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; }
-        .close-btn { background: transparent; border: none; font-size: 24px; color: var(--text-muted); cursor: pointer; }
-        .modal-body { padding: 20px; }
-
         .toast {
             position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
             background-color: var(--success); color: white; padding: 12px 24px;
             border-radius: 30px; font-weight: 600; z-index: 2000; opacity: 0;
             transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 90%; text-align: center;
         }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
         .toast.error { background-color: var(--danger); }
 
         .hidden { display: none !important; }
 
-        /* --- DESKTOP RESPONSIVE --- */
         @media (min-width: 768px) {
             body { padding: 30px; padding-bottom: 30px; }
             .desktop-nav { display: flex; }
@@ -256,11 +229,9 @@
             .form-group.full-width { grid-column: 1 / -1; }
             .inventory-list { display: none; } 
             .desktop-table-container { display: block; } 
-            .modal-overlay { display: none !important; } /* Hide modals on desktop, use inline forms */
             .top-header { padding: 20px 30px; }
             .header-text h1 { font-size: 22px; }
             
-            /* Inline stock in form on desktop */
             .inline-stock-in { display: flex; gap: 5px; align-items: center; }
             .inline-stock-in input { padding: 6px; width: 60px; font-size: 14px; }
             .inline-stock-in button { padding: 6px 10px; font-size: 14px; }
@@ -269,7 +240,6 @@
 </head>
 <body>
 
-    <!-- TOP HEADER -->
     <div class="top-header">
         <div class="brand-section">
             <div class="logo-container" onclick="document.getElementById('logoUpload').click()" title="Click to change logo">
@@ -285,7 +255,6 @@
         <div class="user-avatar">D</div>
     </div>
 
-    <!-- DESKTOP NAVIGATION -->
     <div class="desktop-nav">
         <button class="nav-btn active" onclick="switchView('add', event)">Add Spare</button>
         <button class="nav-btn" onclick="switchView('use', event)">Use Spare</button>
@@ -296,7 +265,6 @@
         <button class="nav-btn" onclick="switchView('usage', event)">Usage Patterns</button>
     </div>
 
-    <!-- 1. ADD SPARE VIEW -->
     <div id="view-add" class="view-section">
         <div class="card">
             <div class="card-header">Add New Spare</div>
@@ -338,12 +306,10 @@
         </div>
     </div>
 
-    <!-- 2. USE SPARE VIEW (BUCKET SYSTEM) -->
     <div id="view-use" class="view-section hidden">
         <div class="card">
             <div class="card-header">Issue Spare (Multiple Selection)</div>
             <div class="card-body">
-                <!-- Search Spare to Add to Bucket -->
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label>Search Spare to Add</label>
                     <div class="search-container" style="margin-bottom: 0;">
@@ -352,12 +318,8 @@
                     </div>
                 </div>
 
-                <!-- Search Results Dropdown (shows as list) -->
-                <div id="useSearchResults" class="bucket-box hidden" style="margin-top: 0; margin-bottom: 15px;">
-                    <!-- Results injected here -->
-                </div>
+                <div id="useSearchResults" class="bucket-box hidden" style="margin-top: 0; margin-bottom: 15px;"></div>
 
-                <!-- The Bucket -->
                 <div class="form-group">
                     <label>Items to Issue (Bucket)</label>
                     <div id="issueBucket" class="bucket-box">
@@ -365,7 +327,6 @@
                     </div>
                 </div>
 
-                <!-- Common Details -->
                 <form id="issueSpareForm">
                     <div class="form-grid" style="margin-top: 20px;">
                         <div class="form-group">
@@ -383,7 +344,6 @@
         </div>
     </div>
 
-    <!-- 3. INVENTORY VIEW -->
     <div id="view-inventory" class="view-section hidden">
         <div class="card">
             <div class="card-header">Current Inventory</div>
@@ -417,7 +377,6 @@
         </div>
     </div>
 
-    <!-- 4. CRITICAL ALERTS VIEW -->
     <div id="view-alerts" class="view-section hidden">
         <div class="card" style="border-color: var(--danger);">
             <div class="card-header" style="background-color: var(--danger);">⚠️ Critical Low Stock Alerts</div>
@@ -444,12 +403,10 @@
         </div>
     </div>
 
-    <!-- 5. USAGE PATTERNS VIEW -->
     <div id="view-usage" class="view-section hidden">
         <div class="card">
             <div class="card-header">Usage Patterns</div>
             <div class="card-body">
-                <!-- Filters -->
                 <div class="form-grid" style="margin-bottom: 20px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border-light);">
                     <div class="form-group">
                         <label>From Month</label>
@@ -489,7 +446,6 @@
         </div>
     </div>
 
-    <!-- MOBILE BOTTOM NAVIGATION -->
     <div class="bottom-nav">
         <button class="bottom-nav-btn active" onclick="switchView('add', event)">
             <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Add
@@ -508,10 +464,8 @@
         </button>
     </div>
 
-    <!-- TOAST -->
     <div id="toast" class="toast">Action Successful</div>
 
-    <!-- APP SCRIPT -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
@@ -529,14 +483,12 @@
   measurementId: "G-XY2S3W0PWY"
 };
 
-        // --- STATE ---
         let spares = [];
         let usageLogs = [];
         let db;
         let isFirebaseReady = false;
-        let currentBucket = []; // Array to hold multiple selected spares
+        let currentBucket = [];
 
-        // --- INIT FIREBASE ---
         try {
             const app = initializeApp(firebaseConfig);
             db = getFirestore(app);
@@ -555,28 +507,35 @@
             });
         } catch (e) {
             console.error("Firebase error", e);
-            showToast("DB Connection Error", true);
+            showToast("DB Init Error: " + e.message, true);
         }
 
-        // --- UI LOGIC ---
         window.showToast = function(msg, isError = false) {
             const t = document.getElementById('toast');
             t.textContent = isError ? `✗ ${msg}` : `✓ ${msg}`;
             t.className = `toast show ${isError ? 'error' : ''}`;
-            setTimeout(() => t.classList.remove('show'), 3000);
+            setTimeout(() => t.classList.remove('show'), 4000);
         }
 
         window.switchView = function(viewName, e) {
             if(e) e.preventDefault();
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
-            if(e) e.currentTarget.classList.add('active');
             
+            // Find the corresponding buttons in both navigations to highlight them
+            const desktopBtns = document.querySelectorAll('.desktop-nav .nav-btn');
+            const mobileBtns = document.querySelectorAll('.bottom-nav-btn');
+            
+            if (viewName === 'add') { desktopBtns[0]?.classList.add('active'); mobileBtns[0]?.classList.add('active'); }
+            if (viewName === 'use') { desktopBtns[1]?.classList.add('active'); mobileBtns[1]?.classList.add('active'); }
+            if (viewName === 'inventory') { desktopBtns[2]?.classList.add('active'); mobileBtns[2]?.classList.add('active'); }
+            if (viewName === 'alerts') { desktopBtns[3]?.classList.add('active'); mobileBtns[3]?.classList.add('active'); }
+            if (viewName === 'usage') { desktopBtns[4]?.classList.add('active'); mobileBtns[4]?.classList.add('active'); }
+
             document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
         }
 
-        // Logo Upload
         window.updateLogo = function(event) {
             const file = event.target.files[0];
             if (file) {
@@ -595,7 +554,7 @@
         // --- ADD SPARE ---
         document.getElementById('addSpareForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if(!isFirebaseReady) return;
+            if(!isFirebaseReady) return showToast('Firebase not configured correctly.', true);
             
             const newSpare = {
                 name: document.getElementById('addName').value,
@@ -611,12 +570,15 @@
             try {
                 await addDoc(collection(db, "spares"), newSpare);
                 e.target.reset();
-                showToast('Spare Added');
-                switchView('inventory', { currentTarget: document.querySelector('.nav-btn:nth-child(3)') });
-            } catch (err) { showToast('Error adding spare', true); }
+                showToast('Spare Added Successfully');
+                switchView('inventory');
+            } catch (err) { 
+                console.error(err);
+                showToast('Error: ' + err.message, true); 
+            }
         });
 
-        // --- USE SPARE (BUCKET SYSTEM) ---
+        // --- USE SPARE ---
         window.renderUseSearchResults = function() {
             const term = document.getElementById('useSearch').value.toLowerCase();
             const resultsDiv = document.getElementById('useSearchResults');
@@ -626,7 +588,6 @@
                 return;
             }
 
-            // Filter spares (qty > 0) and not already in bucket
             const results = spares.filter(s => 
                 s.qty > 0 && 
                 !currentBucket.find(b => b.id === s.id) &&
@@ -636,7 +597,7 @@
             );
 
             if (results.length === 0) {
-                resultsDiv.innerHTML = '<p style="font-size: 14px; color: #999;">No spares found.</p>';
+                resultsDiv.innerHTML = '<p style="font-size: 14px; color: #999; text-align:center;">No spares found.</p>';
                 resultsDiv.classList.remove('hidden');
                 return;
             }
@@ -656,7 +617,7 @@
         window.addToBucket = function(id) {
             const spare = spares.find(s => s.id === id);
             if (spare) {
-                currentBucket.push({ ...spare, issueQty: 1 }); // Default issue Qty to 1
+                currentBucket.push({ ...spare, issueQty: 1 });
                 document.getElementById('useSearch').value = '';
                 document.getElementById('useSearchResults').classList.add('hidden');
                 renderBucket();
@@ -688,7 +649,7 @@
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <input type="number" min="1" max="${item.qty}" value="${item.issueQty}" 
                                onchange="updateBucketQty(${index}, this.value)" 
-                               style="width: 60px; padding: 6px; text-align: center; border-radius: 6px;">
+                               style="width: 60px; padding: 6px; text-align: center; border-radius: 6px; border: 1px solid #ccc;">
                         <span class="remove-btn" onclick="removeFromBucket(${index})">✕</span>
                     </div>
                 </div>
@@ -697,28 +658,20 @@
 
         document.getElementById('issueSpareForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if(!isFirebaseReady) return;
+            if(!isFirebaseReady) return showToast('Firebase not configured correctly.', true);
             if (currentBucket.length === 0) return showToast('Bucket is empty!', true);
 
             const equip = document.getElementById('issueEquip').value;
             const date = document.getElementById('issueDate').value;
 
-            // Validate quantities
             for (let item of currentBucket) {
-                if (item.issueQty > item.qty) {
-                    return showToast(`Not enough stock for ${item.name}!`, true);
-                }
-                if (item.issueQty < 1) {
-                    return showToast(`Quantity for ${item.name} must be at least 1.`, true);
-                }
+                if (item.issueQty > item.qty) return showToast(`Not enough stock for ${item.name}!`, true);
+                if (item.issueQty < 1) return showToast(`Quantity for ${item.name} must be at least 1.`, true);
             }
 
             try {
-                // Process all items in the bucket
                 for (let item of currentBucket) {
-                    // 1. Deduct stock
                     await updateDoc(doc(db, "spares", item.id), { qty: increment(-item.issueQty) });
-                    // 2. Log usage
                     await addDoc(collection(db, "usageLogs"), {
                         spareId: item.id,
                         spareName: item.name,
@@ -729,22 +682,20 @@
                     });
                 }
 
-                // Clear bucket and form
                 currentBucket = [];
                 renderBucket();
                 e.target.reset();
                 document.getElementById('issueDate').valueAsDate = new Date();
                 showToast('All items issued successfully!');
-                
             } catch (err) { 
                 console.error(err);
-                showToast('Error issuing spares.', true); 
+                showToast('Error issuing: ' + err.message, true); 
             }
         });
 
         document.getElementById('issueDate').valueAsDate = new Date();
 
-        // --- INVENTORY & STOCK IN ---
+        // --- INVENTORY ---
         window.renderInventory = function() {
             const term = document.getElementById('inventorySearch').value.toLowerCase();
             const filtered = spares.filter(s => 
@@ -769,7 +720,6 @@
                 const isLow = s.qty <= s.alertNum;
                 const badgeClass = isLow ? 'badge-low' : 'badge-ok';
                 
-                // Desktop Row (Includes inline Stock In form)
                 const tr = document.createElement('tr');
                 if(isLow) tr.classList.add('critical-row');
                 tr.innerHTML = `
@@ -786,7 +736,6 @@
                 `;
                 tbody.appendChild(tr);
 
-                // Mobile Card (Includes stock in prompt)
                 const card = document.createElement('div');
                 card.className = `spare-card ${isLow ? 'critical-card' : ''}`;
                 card.innerHTML = `
@@ -814,7 +763,7 @@
                 await updateDoc(doc(db, "spares", id), { qty: increment(qty) });
                 input.value = '';
                 showToast('Stock Updated');
-            } catch (e) { showToast('Error updating stock', true); }
+            } catch (e) { showToast('Error: ' + e.message, true); }
         }
 
         window.promptMobileStockIn = async function(id) {
@@ -825,10 +774,10 @@
             try {
                 await updateDoc(doc(db, "spares", id), { qty: increment(qty) });
                 showToast('Stock Updated');
-            } catch (e) { showToast('Error updating stock', true); }
+            } catch (e) { showToast('Error: ' + e.message, true); }
         }
 
-        // --- ALERTS VIEW ---
+        // --- ALERTS ---
         function updateAlertIndicators() {
             const lowCount = spares.filter(s => s.qty <= s.alertNum).length;
             const desktopBtn = document.getElementById('desktopAlertBtn');
@@ -902,10 +851,10 @@
                 await updateDoc(doc(db, "spares", id), { qty: increment(qty) });
                 input.value = '';
                 showToast('Stock Updated');
-            } catch (e) { showToast('Error updating stock', true); }
+            } catch (e) { showToast('Error: ' + e.message, true); }
         }
 
-        // --- USAGE VIEW ---
+        // --- USAGE ---
         window.renderUsageLogs = function() {
             const term = document.getElementById('usageSearch').value.toLowerCase();
             const fromMonth = document.getElementById('filterFromMonth').value;
