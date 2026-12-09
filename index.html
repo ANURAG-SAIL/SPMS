@@ -12,9 +12,9 @@
     
     <style>
         :root {
-            --primary-navy: #102a43; /* Deep Navy from reference */
+            --primary-navy: #102a43; 
             --secondary-blue: #1c4e80;
-            --accent-orange: #f39c12; /* For logo bolt */
+            --accent-orange: #f39c12; 
             --bg-light: #eef2f6; 
             --card-bg: #ffffff;
             --text-main: #334e68;
@@ -66,7 +66,6 @@
             gap: 12px;
         }
 
-        /* Dynamic Logo Upload */
         .logo-container {
             position: relative;
             width: 45px;
@@ -88,9 +87,7 @@
             padding: 4px;
         }
 
-        .logo-upload-input {
-            display: none;
-        }
+        .logo-upload-input { display: none; }
 
         .header-text h1 {
             font-size: 18px;
@@ -125,7 +122,7 @@
             font-size: 18px;
         }
 
-        /* --- DESKTOP NAVIGATION (Hidden on mobile) --- */
+        /* --- NAVIGATION --- */
         .desktop-nav {
             display: none;
             background: white;
@@ -170,16 +167,11 @@
             padding: 16px 20px;
             font-size: 16px;
             font-weight: 600;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
 
-        .card-body {
-            padding: 20px;
-        }
+        .card-body { padding: 20px; }
 
-        /* --- FORMS & INPUTS --- */
+        /* --- FORMS --- */
         .form-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -205,7 +197,7 @@
             padding: 14px 16px;
             border: 1px solid var(--border-light);
             border-radius: 8px;
-            font-size: 16px; /* Prevents iOS zoom */
+            font-size: 16px; 
             color: var(--text-main);
             background-color: #f8fafc;
             transition: all 0.2s;
@@ -218,7 +210,6 @@
             box-shadow: 0 0 0 3px rgba(28, 78, 128, 0.1);
         }
 
-        /* Search Bar */
         .search-container {
             position: relative;
             margin-bottom: 15px;
@@ -261,17 +252,12 @@
             box-shadow: 0 4px 6px rgba(16, 42, 67, 0.2);
         }
 
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
+        .btn-primary:active { transform: scale(0.98); }
 
         .btn-outline {
             background-color: transparent;
             border: 1px solid var(--border-light);
             color: var(--text-main);
-        }
-
-        .btn-icon {
             padding: 8px 12px;
             font-size: 14px;
             border-radius: 6px;
@@ -348,16 +334,9 @@
             margin-bottom: 2px;
         }
 
-        .detail-item strong {
-            color: var(--text-main);
-        }
+        .detail-item strong { color: var(--text-main); }
 
-        .spare-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        /* --- DESKTOP TABLE (Hidden on mobile) --- */
+        /* --- DESKTOP TABLE --- */
         .desktop-table-container {
             display: none;
             overflow-x: auto;
@@ -381,50 +360,6 @@
             padding: 15px;
             border-bottom: 1px solid var(--border-light);
             vertical-align: middle;
-        }
-
-        /* --- FLOATING ACTION BUTTONS (For Mobile) --- */
-        .fab-container {
-            position: fixed;
-            bottom: 85px; /* Above bottom nav */
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 15px;
-            width: 90%;
-            max-width: 400px;
-            z-index: 100;
-        }
-
-        .fab-btn {
-            flex: 1;
-            padding: 16px;
-            border-radius: 30px;
-            font-size: 16px;
-            font-weight: 700;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-            transition: transform 0.2s;
-        }
-
-        .fab-btn:active {
-            transform: scale(0.95);
-        }
-
-        .fab-add {
-            background-color: white;
-            color: var(--primary-navy);
-            border: 2px solid var(--primary-navy);
-        }
-
-        .fab-issue {
-            background-color: var(--primary-navy);
-            color: white;
         }
 
         /* --- MOBILE BOTTOM NAVIGATION --- */
@@ -462,11 +397,9 @@
             fill: currentColor;
         }
 
-        .bottom-nav-btn.active {
-            color: var(--primary-navy);
-        }
+        .bottom-nav-btn.active { color: var(--primary-navy); }
 
-        /* --- MODALS (For Forms) --- */
+        /* --- MODALS --- */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -479,9 +412,7 @@
             backdrop-filter: blur(2px);
         }
 
-        .modal-overlay.active {
-            display: flex;
-        }
+        .modal-overlay.active { display: flex; }
 
         .modal-content {
             background: white;
@@ -506,10 +437,7 @@
             align-items: center;
         }
 
-        .modal-header h2 {
-            font-size: 18px;
-            color: var(--primary-navy);
-        }
+        .modal-header h2 { font-size: 18px; color: var(--primary-navy); }
 
         .close-btn {
             background: transparent;
@@ -519,10 +447,7 @@
             cursor: pointer;
         }
 
-        .modal-body {
-            padding: 20px;
-        }
-
+        .modal-body { padding: 20px; }
         .hidden { display: none !important; }
 
         /* --- TOAST --- */
@@ -550,24 +475,22 @@
 
         .toast.error { background-color: var(--danger); }
 
-        /* --- TABLET & DESKTOP (Responsive overrides) --- */
+        /* --- DESKTOP RESPONSIVE --- */
         @media (min-width: 768px) {
             body { padding: 30px; padding-bottom: 30px; }
             .desktop-nav { display: flex; }
             .bottom-nav { display: none; }
-            .fab-container { display: none; } /* Hide floating buttons on desktop */
             
             .form-grid { grid-template-columns: 1fr 1fr; }
             .form-group.full-width { grid-column: 1 / -1; }
             
-            .inventory-list { display: none; } /* Hide mobile cards */
-            .desktop-table-container { display: block; } /* Show table */
+            .inventory-list { display: none; } 
+            .desktop-table-container { display: block; } 
             
-            /* Turn modals into inline sections on desktop for easier use */
             .modal-overlay { background: transparent; position: static; display: none; padding: 0; backdrop-filter: none; }
             .modal-overlay.active { display: block; }
             .modal-content { max-width: 100%; box-shadow: none; border: 1px solid var(--border-light); margin-top: 15px; }
-            .close-btn { display: none; } /* Not needed on desktop inline view */
+            .close-btn { display: none; } 
             
             .top-header { padding: 20px 30px; }
             .header-text h1 { font-size: 22px; }
@@ -595,124 +518,17 @@
 
     <!-- DESKTOP NAVIGATION -->
     <div class="desktop-nav">
-        <button class="nav-btn active" onclick="switchView('dashboard', event)">Dashboard</button>
+        <button class="nav-btn active" onclick="switchView('add', event)">Add Spare</button>
+        <button class="nav-btn" onclick="switchView('use', event)">Use Spare</button>
+        <button class="nav-btn" onclick="switchView('inventory', event)">Inventory</button>
         <button class="nav-btn" onclick="switchView('usage', event)">Usage Patterns</button>
     </div>
 
-    <!-- MAIN DASHBOARD / INVENTORY VIEW -->
-    <div id="view-dashboard" class="view-section">
+    <!-- 1. ADD SPARE VIEW -->
+    <div id="view-add" class="view-section">
         <div class="card">
-            <div class="card-header">
-                <span>My Spares (Current Inventory)</span>
-            </div>
+            <div class="card-header">Add New Spare</div>
             <div class="card-body">
-                <!-- Search Bar -->
-                <div class="search-container">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" id="inventorySearch" placeholder="Search by name, make, location..." onkeyup="renderInventory()">
-                </div>
-
-                <!-- Desktop Table View -->
-                <div class="desktop-table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Spare (Cap)</th>
-                                <th>Make</th>
-                                <th>Section</th>
-                                <th>Storage Loc.</th>
-                                <th>Available</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="inventoryTableBody">
-                            <!-- Populated via JS -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Mobile Card View -->
-                <div class="inventory-list" id="inventoryCardList">
-                    <!-- Populated via JS -->
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- USAGE PATTERNS VIEW -->
-    <div id="view-usage" class="view-section hidden">
-        <div class="card">
-            <div class="card-header">
-                <span>Usage Patterns</span>
-            </div>
-            <div class="card-body">
-                <!-- Search & Filter -->
-                <div class="form-grid" style="margin-bottom: 20px;">
-                    <div class="form-group full-width">
-                        <div class="search-container" style="margin-bottom: 0;">
-                            <span class="search-icon">🔍</span>
-                            <input type="text" id="usageSearch" placeholder="Search by spare name or equipment..." onkeyup="renderUsageLogs()">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="desktop-table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Spare Name</th>
-                                <th>Qty Used</th>
-                                <th>Equipment</th>
-                            </tr>
-                        </thead>
-                        <tbody id="usageTableBody">
-                            <!-- Populated via JS -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Mobile Usage List -->
-                <div class="inventory-list" id="usageCardList">
-                    <!-- Populated via JS -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- FLOATING ACTION BUTTONS (Mobile) -->
-    <div class="fab-container">
-        <button class="fab-btn fab-add" onclick="openModal('addModal')">
-            <span>➕</span> Add Spare
-        </button>
-        <button class="fab-btn fab-issue" onclick="openModal('issueModal')">
-            <span>🛒</span> Issue Spare
-        </button>
-    </div>
-
-    <!-- MOBILE BOTTOM NAVIGATION -->
-    <div class="bottom-nav">
-        <button class="bottom-nav-btn active" onclick="switchView('dashboard', event)">
-            <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm0 10h6v6H4v-6zm10-10h6v6h-6V4zm0 10h6v6h-6v-6z"/></svg>
-            Inventory
-        </button>
-        <button class="bottom-nav-btn" onclick="switchView('usage', event)">
-            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
-            Usage
-        </button>
-    </div>
-
-    <!-- MODALS -->
-    
-    <!-- ADD SPARE MODAL -->
-    <div class="modal-overlay" id="addModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Add New Spare</h2>
-                <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
-            </div>
-            <div class="modal-body">
                 <form id="addSpareForm">
                     <div class="form-grid">
                         <div class="form-group">
@@ -754,21 +570,17 @@
         </div>
     </div>
 
-    <!-- ISSUE SPARE MODAL -->
-    <div class="modal-overlay" id="issueModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Issue Spare (Use)</h2>
-                <button class="close-btn" onclick="closeModal('issueModal')">&times;</button>
-            </div>
-            <div class="modal-body">
+    <!-- 2. USE SPARE VIEW -->
+    <div id="view-use" class="view-section hidden">
+        <div class="card">
+            <div class="card-header">Issue Spare (Use)</div>
+            <div class="card-body">
                 <form id="issueSpareForm">
                     <div class="form-grid">
                         <div class="form-group full-width">
                             <label>Select Spare</label>
                             <select id="issueSpareId" required>
                                 <option value="">-- Select Spare --</option>
-                                <!-- Populated via JS -->
                             </select>
                         </div>
                         <div class="form-group">
@@ -788,6 +600,91 @@
                 </form>
             </div>
         </div>
+    </div>
+
+    <!-- 3. INVENTORY VIEW -->
+    <div id="view-inventory" class="view-section hidden">
+        <div class="card">
+            <div class="card-header">Current Inventory</div>
+            <div class="card-body">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="inventorySearch" placeholder="Search by name, make, location..." onkeyup="renderInventory()">
+                </div>
+
+                <!-- Desktop Table View -->
+                <div class="desktop-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Spare (Cap)</th>
+                                <th>Make</th>
+                                <th>Section</th>
+                                <th>Storage Loc.</th>
+                                <th>Available</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Card View -->
+                <div class="inventory-list" id="inventoryCardList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. USAGE PATTERNS VIEW -->
+    <div id="view-usage" class="view-section hidden">
+        <div class="card">
+            <div class="card-header">Usage Patterns</div>
+            <div class="card-body">
+                <!-- Search -->
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="usageSearch" placeholder="Search by spare name or equipment..." onkeyup="renderUsageLogs()">
+                </div>
+
+                <div class="desktop-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Spare Name</th>
+                                <th>Qty Used</th>
+                                <th>Equipment</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usageTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Usage List -->
+                <div class="inventory-list" id="usageCardList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <button class="bottom-nav-btn active" onclick="switchView('add', event)">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            Add
+        </button>
+        <button class="bottom-nav-btn" onclick="switchView('use', event)">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4H7v-2h3V7h2v4h3v2h-3v4z"/></svg>
+            Use
+        </button>
+        <button class="bottom-nav-btn" onclick="switchView('inventory', event)">
+            <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm0 10h6v6H4v-6zm10-10h6v6h-6V4zm0 10h6v6h-6v-6z"/></svg>
+            Stock
+        </button>
+        <button class="bottom-nav-btn" onclick="switchView('usage', event)">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+            Usage
+        </button>
     </div>
 
     <!-- STOCK IN (ADD QUANTITY) MODAL -->
@@ -879,10 +776,6 @@
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
         }
 
-        window.openModal = function(id) {
-            document.getElementById(id).classList.add('active');
-        }
-
         window.closeModal = function(id) {
             document.getElementById(id).classList.remove('active');
         }
@@ -926,8 +819,8 @@
             try {
                 await addDoc(collection(db, "spares"), newSpare);
                 e.target.reset();
-                closeModal('addModal');
                 showToast('Spare Added');
+                switchView('inventory'); // Auto-switch to inventory after adding
             } catch (err) { showToast('Error adding spare', true); }
         });
 
@@ -958,7 +851,7 @@
                     timestamp: new Date().toISOString()
                 });
                 e.target.reset();
-                closeModal('issueModal');
+                document.getElementById('issueDate').valueAsDate = new Date();
                 showToast('Spare Issued');
             } catch (err) { showToast('Error issuing spare', true); }
         });
@@ -968,7 +861,7 @@
             document.getElementById('stockInId').value = id;
             document.getElementById('stockInNameDisplay').textContent = `Receiving: ${name}`;
             document.getElementById('stockInForm').reset();
-            openModal('stockInModal');
+            document.getElementById('stockInModal').classList.add('active');
         }
 
         document.getElementById('stockInForm').addEventListener('submit', async (e) => {
@@ -1005,12 +898,9 @@
                 s.section.toLowerCase().includes(searchTerm)
             );
 
-            // 1. Render Desktop Table
             const tbody = document.getElementById('inventoryTableBody');
-            tbody.innerHTML = '';
-            
-            // 2. Render Mobile Cards
             const cardList = document.getElementById('inventoryCardList');
+            tbody.innerHTML = '';
             cardList.innerHTML = '';
 
             if (filteredSpares.length === 0) {
@@ -1023,7 +913,7 @@
                 const isLow = s.qty <= s.alertNum;
                 const badgeClass = isLow ? 'badge-low' : 'badge-ok';
                 
-                // Build Desktop Row
+                // Desktop Row
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>
@@ -1038,14 +928,12 @@
                         <span style="font-size: 11px; color: var(--text-muted);">Alert at: ${s.alertNum}</span>
                     </td>
                     <td>
-                        <div style="display: flex; gap: 8px;">
-                            <button class="btn btn-outline btn-icon" onclick="openStockIn('${s.id}', '${s.name}')">+ Stock</button>
-                        </div>
+                        <button class="btn btn-outline" onclick="openStockIn('${s.id}', '${s.name}')">+ Stock</button>
                     </td>
                 `;
                 tbody.appendChild(tr);
 
-                // Build Mobile Card
+                // Mobile Card
                 const card = document.createElement('div');
                 card.className = 'spare-card';
                 card.innerHTML = `
@@ -1066,9 +954,7 @@
                             <strong>${s.location}</strong>
                         </div>
                     </div>
-                    <div class="spare-actions">
-                        <button class="btn btn-outline" style="flex:1;" onclick="openStockIn('${s.id}', '${s.name}')">📥 Receive Stock</button>
-                    </div>
+                    <button class="btn btn-outline" style="width: 100%;" onclick="openStockIn('${s.id}', '${s.name}')">📥 Receive Stock</button>
                 `;
                 cardList.appendChild(card);
             });
@@ -1094,11 +980,9 @@
             }
 
             filteredLogs.forEach(log => {
-                // Date formatting
                 const dateObj = new Date(log.date);
                 const dateStr = dateObj.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
-                // Desktop Table Row
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${dateStr}</td>
@@ -1108,7 +992,6 @@
                 `;
                 tbody.appendChild(tr);
 
-                // Mobile Card
                 const card = document.createElement('div');
                 card.className = 'spare-card';
                 card.innerHTML = `
