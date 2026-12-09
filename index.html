@@ -44,7 +44,7 @@
             flex-direction: column;
             min-height: 100vh;
             padding: 15px;
-            padding-bottom: 90px; /* Space for mobile bottom nav */
+            padding-bottom: 90px; 
         }
 
         /* --- TOP HEADER --- */
@@ -131,6 +131,7 @@
             margin-bottom: 20px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.03);
             gap: 5px;
+            flex-wrap: wrap;
         }
 
         .desktop-nav .nav-btn {
@@ -138,16 +139,25 @@
             padding: 12px;
             border: none;
             background: transparent;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-muted);
             border-radius: 25px;
             cursor: pointer;
             transition: all 0.2s ease;
+            min-width: 100px;
         }
 
         .desktop-nav .nav-btn.active {
             background-color: var(--primary-navy);
+            color: white;
+        }
+
+        .desktop-nav .nav-btn.alert-active {
+            color: var(--danger);
+        }
+        .desktop-nav .nav-btn.alert-active.active {
+            background-color: var(--danger);
             color: white;
         }
 
@@ -167,9 +177,27 @@
             padding: 16px 20px;
             font-size: 16px;
             font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .card-body { padding: 20px; }
+
+        /* Warning Banner */
+        .warning-banner {
+            background-color: var(--danger-bg);
+            border-left: 4px solid var(--danger);
+            color: #c0392b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 14px;
+        }
 
         /* --- FORMS --- */
         .form-grid {
@@ -263,7 +291,7 @@
             border-radius: 6px;
         }
 
-        /* --- INVENTORY LIST (Mobile Card Style & Desktop Table) --- */
+        /* --- INVENTORY LIST --- */
         .inventory-list {
             display: flex;
             flex-direction: column;
@@ -275,6 +303,11 @@
             border-radius: 10px;
             padding: 15px;
             background: #ffffff;
+        }
+
+        .spare-card.critical-card {
+            border-color: var(--danger);
+            background-color: #fffafa;
         }
 
         .spare-header {
@@ -309,8 +342,15 @@
         }
 
         .badge-low {
-            background-color: var(--warning-bg);
-            color: var(--warning-text);
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(231, 76, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
         }
 
         .badge-ok {
@@ -362,6 +402,10 @@
             vertical-align: middle;
         }
 
+        tr.critical-row {
+            background-color: #fffafa;
+        }
+
         /* --- MOBILE BOTTOM NAVIGATION --- */
         .bottom-nav {
             position: fixed;
@@ -388,7 +432,8 @@
             font-size: 11px;
             font-weight: 600;
             cursor: pointer;
-            width: 25%;
+            width: 20%;
+            position: relative;
         }
 
         .bottom-nav-btn svg {
@@ -398,6 +443,22 @@
         }
 
         .bottom-nav-btn.active { color: var(--primary-navy); }
+
+        .bottom-nav-btn.alert-active { color: var(--danger); }
+        .bottom-nav-btn.alert-active.active { color: var(--danger); }
+
+        /* Red dot for mobile alerts */
+        .alert-dot {
+            position: absolute;
+            top: -2px;
+            right: 20%;
+            width: 10px;
+            height: 10px;
+            background-color: var(--danger);
+            border-radius: 50%;
+            display: none;
+        }
+        .has-alerts .alert-dot { display: block; }
 
         /* --- MODALS --- */
         .modal-overlay {
@@ -502,7 +563,6 @@
     <!-- TOP HEADER -->
     <div class="top-header">
         <div class="brand-section">
-            <!-- Click to upload logo -->
             <div class="logo-container" onclick="document.getElementById('logoUpload').click()" title="Click to change logo">
                 <img id="appLogo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjUwIj48cGF0aCBmaWxsPSIjMTUzZTdhIiBkPSJNMTAwIDAgTDAgMTAwIEw1MCAxNTAgTDUwIDI1MCBMMTAwIDIwMCBMMTUwIDI1MCBMMTUwIDE1MCBMMjAwIDEwMCBaIi8+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMDAgNTAgTDUwIDEwMCBMNzUgMTI1IEw3NSAxNzUgTDEwMCAxNTAgTDEyNSAxNzUgTDEyNSAxMjUgTDE1MCAxMDAgWiIvPjxwYXRoIGZpbGw9IiMxNTNlN2EiIGQ9Ik0xMDAgMTAwIEw3NSAxMjUgTDc1IDE1MCBMMTAwIDEyNSBMMTI1IDE1MCBMMTI1IDEyNSBaIi8+PHRleHQgeD0iMTAwIiB5PSIyNDAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMzMzMiPjx0c3BhbiBmaWxsPSJ3aGl0ZSI+4KS44KWH4KSyPC90c3Bhbj4gU0FJTDwvdGV4dD48L3N2Zz4=" alt="Logo">
             </div>
@@ -521,6 +581,9 @@
         <button class="nav-btn active" onclick="switchView('add', event)">Add Spare</button>
         <button class="nav-btn" onclick="switchView('use', event)">Use Spare</button>
         <button class="nav-btn" onclick="switchView('inventory', event)">Inventory</button>
+        <button class="nav-btn alert-active" id="desktopAlertBtn" onclick="switchView('alerts', event)">
+            ⚠️ Critical Alerts <span id="desktopAlertCount"></span>
+        </button>
         <button class="nav-btn" onclick="switchView('usage', event)">Usage Patterns</button>
     </div>
 
@@ -607,13 +670,16 @@
         <div class="card">
             <div class="card-header">Current Inventory</div>
             <div class="card-body">
-                <!-- Search Bar -->
+                <!-- Dynamic Warning Banner -->
+                <div id="inventoryWarningBanner" class="warning-banner hidden">
+                    ⚠️ <span>Attention needed: Some spares are running critically low on stock.</span>
+                </div>
+
                 <div class="search-container">
                     <span class="search-icon">🔍</span>
                     <input type="text" id="inventorySearch" placeholder="Search by name, make, location..." onkeyup="renderInventory()">
                 </div>
 
-                <!-- Desktop Table View -->
                 <div class="desktop-table-container">
                     <table>
                         <thead>
@@ -630,18 +696,45 @@
                     </table>
                 </div>
 
-                <!-- Mobile Card View -->
                 <div class="inventory-list" id="inventoryCardList"></div>
             </div>
         </div>
     </div>
 
-    <!-- 4. USAGE PATTERNS VIEW -->
+    <!-- 4. CRITICAL ALERTS VIEW (NEW) -->
+    <div id="view-alerts" class="view-section hidden">
+        <div class="card" style="border-color: var(--danger);">
+            <div class="card-header" style="background-color: var(--danger);">⚠️ Critical Low Stock Alerts</div>
+            <div class="card-body">
+                <p style="margin-bottom: 15px; color: var(--text-muted);">The following items have reached or fallen below their defined alert levels. Please restock immediately.</p>
+                
+                <div class="inventory-list" id="alertsCardList">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <div class="desktop-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Spare (Cap)</th>
+                                <th>Make</th>
+                                <th>Storage Loc.</th>
+                                <th>Current Stock</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alertsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. USAGE PATTERNS VIEW -->
     <div id="view-usage" class="view-section hidden">
         <div class="card">
             <div class="card-header">Usage Patterns</div>
             <div class="card-body">
-                <!-- Search -->
                 <div class="search-container">
                     <span class="search-icon">🔍</span>
                     <input type="text" id="usageSearch" placeholder="Search by spare name or equipment..." onkeyup="renderUsageLogs()">
@@ -661,7 +754,6 @@
                     </table>
                 </div>
 
-                <!-- Mobile Usage List -->
                 <div class="inventory-list" id="usageCardList"></div>
             </div>
         </div>
@@ -680,6 +772,12 @@
         <button class="bottom-nav-btn" onclick="switchView('inventory', event)">
             <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm0 10h6v6H4v-6zm10-10h6v6h-6V4zm0 10h6v6h-6v-6z"/></svg>
             Stock
+        </button>
+        <!-- Alert Button with Red Dot -->
+        <button class="bottom-nav-btn alert-active" id="mobileAlertBtn" onclick="switchView('alerts', event)">
+            <div class="alert-dot"></div>
+            <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+            Alerts
         </button>
         <button class="bottom-nav-btn" onclick="switchView('usage', event)">
             <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
@@ -719,7 +817,7 @@
         // ==========================================
         // ⚠️ PASTE YOUR FIREBASE CONFIG HERE ⚠️
         // ==========================================
-        const firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyBFDelx2AsrY90MWAQEXDtfRC4z0AQLlbA",
   authDomain: "spms-375ca.firebaseapp.com",
   projectId: "spms-375ca",
@@ -743,7 +841,9 @@
 
             onSnapshot(collection(db, "spares"), (snapshot) => {
                 spares = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                updateAlertIndicators();
                 renderInventory();
+                renderAlerts();
                 populateDropdown();
             });
 
@@ -766,12 +866,10 @@
 
         window.switchView = function(viewName, e) {
             if(e) e.preventDefault();
-            // Update nav buttons
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
             if(e) e.currentTarget.classList.add('active');
             
-            // Show section
             document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
         }
@@ -780,7 +878,7 @@
             document.getElementById(id).classList.remove('active');
         }
 
-        // Logo Upload Logic
+        // Logo Upload
         window.updateLogo = function(event) {
             const file = event.target.files[0];
             if (file) {
@@ -792,14 +890,11 @@
                 reader.readAsDataURL(file);
             }
         }
-        // Load saved logo on startup
         if (localStorage.getItem('sail_custom_logo')) {
             document.getElementById('appLogo').src = localStorage.getItem('sail_custom_logo');
         }
 
         // --- FORMS ---
-        
-        // 1. Add Spare
         document.getElementById('addSpareForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             if(!isFirebaseReady) return;
@@ -816,204 +911,4 @@
                 createdAt: new Date().toISOString()
             };
 
-            try {
-                await addDoc(collection(db, "spares"), newSpare);
-                e.target.reset();
-                showToast('Spare Added');
-                switchView('inventory'); // Auto-switch to inventory after adding
-            } catch (err) { showToast('Error adding spare', true); }
-        });
-
-        // 2. Issue Spare
-        document.getElementById('issueSpareForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if(!isFirebaseReady) return;
-
-            const id = document.getElementById('issueSpareId').value;
-            const qty = parseInt(document.getElementById('issueQty').value);
-            const equip = document.getElementById('issueEquip').value;
-            const date = document.getElementById('issueDate').value;
-
-            const spare = spares.find(s => s.id === id);
-            if (!spare) return;
-            if (spare.qty < qty) return showToast('Not enough stock!', true);
-
-            try {
-                // Deduct stock
-                await updateDoc(doc(db, "spares", id), { qty: increment(-qty) });
-                // Log usage
-                await addDoc(collection(db, "usageLogs"), {
-                    spareId: id,
-                    spareName: spare.name,
-                    qty: qty,
-                    equipment: equip,
-                    date: date,
-                    timestamp: new Date().toISOString()
-                });
-                e.target.reset();
-                document.getElementById('issueDate').valueAsDate = new Date();
-                showToast('Spare Issued');
-            } catch (err) { showToast('Error issuing spare', true); }
-        });
-
-        // 3. Stock In (Add Qty)
-        window.openStockIn = function(id, name) {
-            document.getElementById('stockInId').value = id;
-            document.getElementById('stockInNameDisplay').textContent = `Receiving: ${name}`;
-            document.getElementById('stockInForm').reset();
-            document.getElementById('stockInModal').classList.add('active');
-        }
-
-        document.getElementById('stockInForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('stockInId').value;
-            const qty = parseInt(document.getElementById('stockInQty').value);
-
-            try {
-                await updateDoc(doc(db, "spares", id), { qty: increment(qty) });
-                closeModal('stockInModal');
-                showToast('Stock Received Successfully');
-            } catch (err) { showToast('Error updating stock', true); }
-        });
-
-        // --- RENDER LOGIC ---
-
-        function populateDropdown() {
-            const select = document.getElementById('issueSpareId');
-            select.innerHTML = '<option value="">-- Select Spare --</option>';
-            spares.forEach(s => {
-                if (s.qty > 0) {
-                    select.innerHTML += `<option value="${s.id}">${s.name} (${s.make}) - Avail: ${s.qty}</option>`;
-                }
-            });
-        }
-
-        window.renderInventory = function() {
-            const searchTerm = document.getElementById('inventorySearch').value.toLowerCase();
-            
-            const filteredSpares = spares.filter(s => 
-                s.name.toLowerCase().includes(searchTerm) || 
-                s.make.toLowerCase().includes(searchTerm) || 
-                s.location.toLowerCase().includes(searchTerm) ||
-                s.section.toLowerCase().includes(searchTerm)
-            );
-
-            const tbody = document.getElementById('inventoryTableBody');
-            const cardList = document.getElementById('inventoryCardList');
-            tbody.innerHTML = '';
-            cardList.innerHTML = '';
-
-            if (filteredSpares.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px; color: #999;">No spares found.</td></tr>';
-                cardList.innerHTML = '<p style="text-align:center; padding: 20px; color: #999;">No spares found.</p>';
-                return;
-            }
-
-            filteredSpares.forEach(s => {
-                const isLow = s.qty <= s.alertNum;
-                const badgeClass = isLow ? 'badge-low' : 'badge-ok';
-                
-                // Desktop Row
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>
-                        <div style="font-weight: 700; color: var(--primary-navy);">${s.name}</div>
-                        <div style="font-size: 12px; color: var(--text-muted);">${s.rating}</div>
-                    </td>
-                    <td>${s.make}</td>
-                    <td><span class="badge badge-section">${s.section}</span></td>
-                    <td>${s.location}</td>
-                    <td>
-                        <span class="badge ${badgeClass}">${s.qty} nos.</span><br>
-                        <span style="font-size: 11px; color: var(--text-muted);">Alert at: ${s.alertNum}</span>
-                    </td>
-                    <td>
-                        <button class="btn btn-outline" onclick="openStockIn('${s.id}', '${s.name}')">+ Stock</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-
-                // Mobile Card
-                const card = document.createElement('div');
-                card.className = 'spare-card';
-                card.innerHTML = `
-                    <div class="spare-header">
-                        <div>
-                            <div class="spare-title">${s.name}</div>
-                            <div class="spare-subtitle">${s.rating} • ${s.make}</div>
-                        </div>
-                        <span class="badge ${badgeClass}">${s.qty} nos.</span>
-                    </div>
-                    <div class="spare-details">
-                        <div class="detail-item">
-                            <span>Section</span>
-                            <span class="badge badge-section">${s.section}</span>
-                        </div>
-                        <div class="detail-item">
-                            <span>Storage Loc.</span>
-                            <strong>${s.location}</strong>
-                        </div>
-                    </div>
-                    <button class="btn btn-outline" style="width: 100%;" onclick="openStockIn('${s.id}', '${s.name}')">📥 Receive Stock</button>
-                `;
-                cardList.appendChild(card);
-            });
-        }
-
-        window.renderUsageLogs = function() {
-            const searchTerm = document.getElementById('usageSearch').value.toLowerCase();
-            
-            const filteredLogs = usageLogs.filter(log => 
-                log.spareName.toLowerCase().includes(searchTerm) || 
-                log.equipment.toLowerCase().includes(searchTerm)
-            );
-
-            const tbody = document.getElementById('usageTableBody');
-            const cardList = document.getElementById('usageCardList');
-            tbody.innerHTML = '';
-            cardList.innerHTML = '';
-
-            if (filteredLogs.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 20px; color: #999;">No usage records found.</td></tr>';
-                cardList.innerHTML = '<p style="text-align:center; padding: 20px; color: #999;">No usage records found.</p>';
-                return;
-            }
-
-            filteredLogs.forEach(log => {
-                const dateObj = new Date(log.date);
-                const dateStr = dateObj.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${dateStr}</td>
-                    <td style="font-weight: 600;">${log.spareName}</td>
-                    <td><span class="badge badge-section" style="background:#fde8e8; color:#e74c3c;">${log.qty} nos.</span></td>
-                    <td>${log.equipment}</td>
-                `;
-                tbody.appendChild(tr);
-
-                const card = document.createElement('div');
-                card.className = 'spare-card';
-                card.innerHTML = `
-                    <div class="spare-header">
-                        <div>
-                            <div class="spare-title">${log.spareName}</div>
-                            <div class="spare-subtitle">${dateStr}</div>
-                        </div>
-                        <span class="badge" style="background:#fde8e8; color:#e74c3c;">${log.qty} Qty</span>
-                    </div>
-                    <div class="detail-item" style="margin-top: 10px;">
-                        <span>Equipment Used In</span>
-                        <strong>${log.equipment}</strong>
-                    </div>
-                `;
-                cardList.appendChild(card);
-            });
-        }
-
-        // Set default date in forms
-        document.getElementById('issueDate').valueAsDate = new Date();
-
-    </script>
-</body>
-</html>
+            try
