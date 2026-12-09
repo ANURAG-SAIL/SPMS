@@ -14,8 +14,8 @@
             --primary-navy: #102a43; 
             --secondary-blue: #1c4e80;
             --accent-orange: #f39c12; 
-            --bg-light: #eef2f6; 
-            --card-bg: #ffffff;
+            --bg-gradient: linear-gradient(135deg, #eef2f6 0%, #e2e8f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
             --text-main: #334e68;
             --text-muted: #627d98;
             --border-light: #d9e2ec;
@@ -24,6 +24,10 @@
             --danger-bg: #fde8e8;
             --success: #27ae60;
             --success-bg: #e3f9e5;
+            
+            --shadow-sm: 0 2px 4px rgba(16, 42, 67, 0.05);
+            --shadow-md: 0 4px 12px rgba(16, 42, 67, 0.08);
+            --shadow-lg: 0 10px 25px rgba(16, 42, 67, 0.12);
         }
 
         * {
@@ -35,7 +39,8 @@
         }
 
         body {
-            background-color: var(--bg-light);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
             color: var(--text-main);
             display: flex;
             flex-direction: column;
@@ -44,189 +49,222 @@
             padding-bottom: 90px; 
         }
 
+        /* --- TOP HEADER --- */
         .top-header {
-            background-color: var(--primary-navy);
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #1a3c5c 100%);
             color: white;
-            padding: 15px 20px;
-            border-radius: 12px;
+            padding: 16px 20px;
+            border-radius: 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
-            box-shadow: 0 4px 12px rgba(16, 42, 67, 0.15);
+            box-shadow: var(--shadow-lg);
         }
 
-        .brand-section { display: flex; align-items: center; gap: 12px; }
+        .brand-section { display: flex; align-items: center; gap: 14px; }
 
-        /* Updated Logo Container */
         .logo-container {
-            position: relative; width: 45px; height: 45px; border-radius: 8px;
+            position: relative; width: 48px; height: 48px; border-radius: 12px;
             background-color: white; display: flex; justify-content: center; align-items: center;
-            overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
 
-        .logo-container img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+        .logo-container img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
 
-        .header-text h1 { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
-        .header-text p { font-size: 12px; color: #bcccdc; }
-        .bolt-icon { color: var(--accent-orange); margin-right: 4px; }
+        .header-text h1 { font-size: 19px; font-weight: 700; margin-bottom: 3px; letter-spacing: 0.3px; }
+        .header-text p { font-size: 12px; color: #bcccdc; font-weight: 500; }
+        .bolt-icon { color: var(--accent-orange); margin-right: 5px; font-size: 20px; vertical-align: text-bottom; }
 
-        .user-avatar {
-            width: 40px; height: 40px; background-color: var(--accent-orange);
-            color: var(--primary-navy); border-radius: 50%; display: flex;
-            justify-content: center; align-items: center; font-weight: 700;
-        }
-
+        /* --- NAVIGATION --- */
         .desktop-nav {
-            display: none; background: white; border-radius: 30px;
-            padding: 6px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-            gap: 5px; flex-wrap: wrap;
+            display: none; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px);
+            border-radius: 30px; padding: 6px; margin-bottom: 20px; 
+            box-shadow: var(--shadow-md); gap: 6px; flex-wrap: wrap;
+            border: 1px solid rgba(255,255,255,0.5);
         }
 
         .desktop-nav .nav-btn {
             flex: 1; padding: 12px; border: none; background: transparent;
             font-size: 14px; font-weight: 600; color: var(--text-muted);
-            border-radius: 25px; cursor: pointer; transition: all 0.2s ease; min-width: 100px;
+            border-radius: 25px; cursor: pointer; transition: all 0.3s ease; min-width: 100px;
         }
 
-        .desktop-nav .nav-btn.active { background-color: var(--primary-navy); color: white; }
+        .desktop-nav .nav-btn:hover { background: #f0f4f8; color: var(--primary-navy); }
+        .desktop-nav .nav-btn.active { 
+            background: var(--primary-navy); 
+            color: white; 
+            box-shadow: 0 4px 10px rgba(16, 42, 67, 0.2); 
+        }
         .desktop-nav .nav-btn.alert-active { color: var(--danger); }
         .desktop-nav .nav-btn.alert-active.active { background-color: var(--danger); color: white; }
 
+        /* --- CARDS --- */
         .card {
-            background: var(--card-bg); border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 20px;
+            background: var(--card-bg); border-radius: 16px;
+            box-shadow: var(--shadow-md); margin-bottom: 20px;
             overflow: hidden; border: 1px solid var(--border-light);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
+        
+        .card:hover { box-shadow: var(--shadow-lg); }
 
         .card-header {
-            background-color: var(--primary-navy); color: white; padding: 16px 20px;
+            background: var(--primary-navy); color: white; padding: 18px 24px;
             font-size: 16px; font-weight: 600; display: flex; justify-content: space-between;
+            letter-spacing: 0.5px;
         }
 
-        .card-body { padding: 20px; }
+        .card-body { padding: 24px; }
 
         .warning-banner {
             background-color: var(--danger-bg); border-left: 4px solid var(--danger);
-            color: #c0392b; padding: 15px; border-radius: 8px; margin-bottom: 20px;
+            color: #c0392b; padding: 16px; border-radius: 8px; margin-bottom: 20px;
             display: flex; align-items: center; gap: 10px; font-weight: 600;
+            animation: slideDown 0.3s ease;
         }
+        
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .form-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        /* --- FORMS & INPUTS --- */
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
         .form-group { display: flex; flex-direction: column; }
 
         label {
-            font-size: 13px; font-weight: 600; color: var(--text-muted);
-            margin-bottom: 6px; text-transform: uppercase;
+            font-size: 12px; font-weight: 700; color: var(--text-muted);
+            margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;
         }
 
         input, select, textarea {
-            width: 100%; padding: 14px 16px; border: 1px solid var(--border-light);
-            border-radius: 8px; font-size: 16px; color: var(--text-main);
-            background-color: #f8fafc; transition: all 0.2s; outline: none;
+            width: 100%; padding: 15px 16px; border: 1.5px solid var(--border-light);
+            border-radius: 10px; font-size: 16px; color: var(--text-main);
+            background-color: #f8fafc; transition: all 0.25s; outline: none;
         }
 
         input:focus, select:focus, textarea:focus {
             border-color: var(--secondary-blue); background-color: white;
-            box-shadow: 0 0 0 3px rgba(28, 78, 128, 0.1);
+            box-shadow: 0 0 0 4px rgba(28, 78, 128, 0.1); transform: translateY(-1px);
         }
 
-        .search-container { position: relative; margin-bottom: 15px; }
-        .search-container input { padding-left: 40px; border-radius: 30px; background: white; }
+        .search-container { position: relative; margin-bottom: 20px; }
+        .search-container input { padding-left: 45px; border-radius: 30px; background: white; box-shadow: var(--shadow-sm); }
         .search-icon {
-            position: absolute; left: 15px; top: 50%;
-            transform: translateY(-50%); color: var(--text-muted);
+            position: absolute; left: 16px; top: 50%;
+            transform: translateY(-50%); color: var(--text-muted); font-size: 18px;
         }
 
+        /* --- BUTTONS --- */
         .btn {
-            padding: 14px 20px; border-radius: 8px; font-size: 16px;
+            padding: 15px 20px; border-radius: 10px; font-size: 16px;
             font-weight: 600; border: none; cursor: pointer;
             display: flex; justify-content: center; align-items: center; gap: 8px;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
 
         .btn-primary {
-            background-color: var(--primary-navy); color: white; width: 100%;
-            box-shadow: 0 4px 6px rgba(16, 42, 67, 0.2);
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-blue) 100%);
+            color: white; width: 100%; box-shadow: 0 4px 12px rgba(16, 42, 67, 0.3);
         }
-        .btn-primary:active { transform: scale(0.98); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16, 42, 67, 0.4); }
+        .btn-primary:active { transform: translateY(0); }
 
         .btn-outline {
-            background-color: transparent; border: 1px solid var(--border-light);
-            color: var(--text-main); padding: 8px 12px; font-size: 14px; border-radius: 6px;
+            background-color: transparent; border: 1.5px solid var(--border-light);
+            color: var(--text-main); padding: 8px 14px; font-size: 14px; border-radius: 8px;
+            transition: all 0.2s;
         }
+        .btn-outline:hover { border-color: var(--primary-navy); color: var(--primary-navy); background: #f0f4f8; }
 
         .btn-danger {
-            background-color: transparent; border: 1px solid var(--danger);
-            color: var(--danger); padding: 8px 12px; font-size: 14px; border-radius: 6px;
+            background-color: transparent; border: 1.5px solid var(--danger);
+            color: var(--danger); padding: 8px 14px; font-size: 14px; border-radius: 8px;
+            transition: all 0.2s;
         }
         .btn-danger:hover { background-color: var(--danger); color: white; }
 
+        /* --- BUCKET --- */
         .bucket-box {
-            background: #f8fafc; border: 1px dashed var(--secondary-blue);
-            border-radius: 8px; padding: 15px; margin-top: 15px; margin-bottom: 20px;
+            background: #f8fafc; border: 2px dashed var(--border-light);
+            border-radius: 12px; padding: 20px; margin-top: 15px; margin-bottom: 20px;
+            transition: border-color 0.3s;
         }
+        .bucket-box:hover { border-color: var(--secondary-blue); }
+        
         .bucket-item {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 8px 0; border-bottom: 1px solid var(--border-light);
-            font-size: 14px;
+            padding: 12px 0; border-bottom: 1px solid var(--border-light);
+            font-size: 15px;
         }
         .bucket-item:last-child { border-bottom: none; }
-        .remove-btn { color: var(--danger); cursor: pointer; font-weight: bold; padding: 5px; }
+        .remove-btn { color: var(--danger); cursor: pointer; font-weight: bold; padding: 8px; font-size: 18px; }
 
-        .inventory-list { display: flex; flex-direction: column; gap: 12px; }
+        /* --- INVENTORY LIST & CARDS --- */
+        .inventory-list { display: flex; flex-direction: column; gap: 15px; }
         .spare-card {
-            border: 1px solid var(--border-light); border-radius: 10px;
-            padding: 15px; background: #ffffff;
+            border: 1px solid var(--border-light); border-radius: 12px;
+            padding: 18px; background: #ffffff; box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
         }
+        .spare-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
         .spare-card.critical-card { border-color: var(--danger); background-color: #fffafa; }
 
-        .spare-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-        .spare-title { font-size: 16px; font-weight: 700; color: var(--primary-navy); }
-        .spare-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+        .spare-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .spare-title { font-size: 17px; font-weight: 700; color: var(--primary-navy); }
+        .spare-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
 
-        .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; }
         .badge-low { background-color: var(--danger-bg); color: var(--danger); animation: pulse 2s infinite; }
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); } 70% { box-shadow: 0 0 0 6px rgba(231, 76, 60, 0); } 100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); } }
         .badge-ok { background-color: var(--success-bg); color: var(--success); }
 
-        .spare-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; font-size: 14px; }
-        .detail-item span { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; }
+        .spare-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; font-size: 14px; }
+        .detail-item span { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 3px; font-weight: 600; }
         .detail-item strong { color: var(--text-main); }
 
+        /* --- DESKTOP TABLE --- */
         .desktop-table-container { display: none; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
-        th { text-align: left; padding: 12px 15px; font-size: 12px; text-transform: uppercase; color: var(--text-muted); border-bottom: 2px solid var(--border-light); }
-        td { padding: 15px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+        th { text-align: left; padding: 14px 16px; font-size: 12px; text-transform: uppercase; color: var(--text-muted); border-bottom: 2px solid var(--border-light); font-weight: 700; }
+        td { padding: 16px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+        tr { transition: background 0.2s; }
+        tr:hover { background-color: #f8fafc; }
         tr.critical-row { background-color: #fffafa; }
 
+        /* --- MOBILE BOTTOM NAVIGATION --- */
         .bottom-nav {
-            position: fixed; bottom: 0; left: 0; width: 100%; background: white;
-            display: flex; justify-content: space-around; padding: 10px 0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 200; border-top: 1px solid var(--border-light);
+            position: fixed; bottom: 0; left: 0; width: 100%; 
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-around; padding: 12px 0;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.05); z-index: 200; 
+            border-top: 1px solid var(--border-light);
         }
         .bottom-nav-btn {
             background: transparent; border: none; display: flex; flex-direction: column;
-            align-items: center; gap: 4px; color: var(--text-muted);
+            align-items: center; gap: 5px; color: var(--text-muted);
             font-size: 11px; font-weight: 600; cursor: pointer; width: 20%;
+            transition: color 0.2s;
         }
-        .bottom-nav-btn svg { width: 24px; height: 24px; fill: currentColor; }
+        .bottom-nav-btn svg { width: 24px; height: 24px; fill: currentColor; transition: transform 0.2s; }
         .bottom-nav-btn.active { color: var(--primary-navy); }
+        .bottom-nav-btn.active svg { transform: translateY(-2px); }
         .bottom-nav-btn.alert-active { color: var(--danger); }
         .bottom-nav-btn.alert-active.active { color: var(--danger); }
 
+        /* --- TOAST --- */
         .toast {
             position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
-            background-color: var(--success); color: white; padding: 12px 24px;
+            background: rgba(39, 174, 96, 0.95); backdrop-filter: blur(5px);
+            color: white; padding: 14px 28px;
             border-radius: 30px; font-weight: 600; z-index: 2000; opacity: 0;
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            max-width: 90%; text-align: center;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 90%; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
         }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .toast.error { background-color: var(--danger); }
+        .toast.error { background: rgba(231, 76, 60, 0.95); }
 
         .hidden { display: none !important; }
 
+        /* --- DESKTOP RESPONSIVE --- */
         @media (min-width: 768px) {
             body { padding: 30px; padding-bottom: 30px; }
             .desktop-nav { display: flex; }
@@ -238,9 +276,9 @@
             .top-header { padding: 20px 30px; }
             .header-text h1 { font-size: 22px; }
             
-            .inline-stock-in { display: flex; gap: 5px; align-items: center; }
-            .inline-stock-in input { padding: 6px; width: 60px; font-size: 14px; }
-            .inline-stock-in button { padding: 6px 10px; font-size: 14px; }
+            .inline-stock-in { display: flex; gap: 8px; align-items: center; }
+            .inline-stock-in input { padding: 8px; width: 70px; font-size: 14px; }
+            .inline-stock-in button { padding: 8px 12px; font-size: 14px; }
         }
     </style>
 </head>
@@ -258,7 +296,7 @@
                 <p>Bhilai Steel Plant • Maintenance</p>
             </div>
         </div>
-        <div class="user-avatar">D</div>
+        <!-- Removed the user avatar completely -->
     </div>
 
     <div class="desktop-nav">
@@ -306,7 +344,7 @@
                             <textarea id="addDesc" rows="2" placeholder="Optional details..."></textarea>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="margin-top: 20px;">Save Spare</button>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 25px;">Save Spare</button>
                 </form>
             </div>
         </div>
@@ -344,7 +382,7 @@
                             <input type="text" id="issueEquip" required placeholder="e.g. Pusher Machine No. 2">
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="margin-top: 20px;">Confirm Issue (All Items)</button>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 25px;">Confirm Issue (All Items)</button>
                 </form>
             </div>
         </div>
@@ -387,7 +425,7 @@
         <div class="card" style="border-color: var(--danger);">
             <div class="card-header" style="background-color: var(--danger);">⚠️ Critical Low Stock Alerts</div>
             <div class="card-body">
-                <p style="margin-bottom: 15px; color: var(--text-muted);">The following items have reached or fallen below their defined alert levels. Please restock immediately.</p>
+                <p style="margin-bottom: 20px; color: var(--text-muted); font-weight: 500;">The following items have reached or fallen below their defined alert levels. Please restock immediately.</p>
                 
                 <div class="inventory-list" id="alertsCardList"></div>
 
@@ -413,7 +451,7 @@
         <div class="card">
             <div class="card-header">Usage Patterns</div>
             <div class="card-body">
-                <div class="form-grid" style="margin-bottom: 20px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border-light);">
+                <div class="form-grid" style="margin-bottom: 25px; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid var(--border-light);">
                     <div class="form-group">
                         <label>From Month</label>
                         <input type="month" id="filterFromMonth" onchange="renderUsageLogs()">
@@ -488,7 +526,6 @@
   appId: "1:486518689196:web:72b039f5eb47db5ec1fe09",
   measurementId: "G-XY2S3W0PWY"
 };
-
         let spares = [];
         let usageLogs = [];
         let db;
@@ -541,7 +578,7 @@
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
         }
 
-        // --- ADD SPARE WITH SMART MERGE ---
+        // --- ADD SPARE WITH SMART MERGE (Including Location) ---
         document.getElementById('addSpareForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             if(!isFirebaseReady) return showToast('Firebase not configured correctly.', true);
@@ -549,13 +586,15 @@
             const nameInput = document.getElementById('addName').value.trim();
             const makeInput = document.getElementById('addMake').value.trim();
             const ratingInput = document.getElementById('addRating').value.trim();
+            const locationInput = document.getElementById('addLocation').value.trim();
             const qtyInput = parseInt(document.getElementById('addQty').value);
 
-            // Check if matching spare exists (case-insensitive matching)
+            // Check if matching spare exists (Name + Make + Rating + Location)
             const existingSpare = spares.find(s => 
                 s.name.toLowerCase() === nameInput.toLowerCase() && 
                 s.make.toLowerCase() === makeInput.toLowerCase() && 
-                s.rating.toLowerCase() === ratingInput.toLowerCase()
+                s.rating.toLowerCase() === ratingInput.toLowerCase() &&
+                s.location.toLowerCase() === locationInput.toLowerCase()
             );
 
             try {
@@ -564,14 +603,14 @@
                     await updateDoc(doc(db, "spares", existingSpare.id), { 
                         qty: increment(qtyInput) 
                     });
-                    showToast(`Match found! Quantity added to existing ${existingSpare.name}.`);
+                    showToast(`Match found! Quantity added to existing ${existingSpare.name} at ${existingSpare.location}.`);
                 } else {
                     // Create new spare
                     const newSpare = {
                         name: nameInput,
                         make: makeInput,
                         rating: ratingInput,
-                        location: document.getElementById('addLocation').value,
+                        location: locationInput,
                         qty: qtyInput,
                         alertNum: parseInt(document.getElementById('addAlert').value),
                         desc: document.getElementById('addDesc').value,
@@ -654,12 +693,12 @@
                 <div class="bucket-item">
                     <div style="flex: 1;">
                         <strong>${item.name}</strong> <small>(${item.make})</small>
-                        <div style="font-size: 12px; color: var(--text-muted);">Max Avail: ${item.qty}</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Max Avail: ${item.qty} | Loc: ${item.location}</div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <input type="number" min="1" max="${item.qty}" value="${item.issueQty}" 
                                onchange="updateBucketQty(${index}, this.value)" 
-                               style="width: 60px; padding: 6px; text-align: center; border-radius: 6px; border: 1px solid #ccc;">
+                               style="width: 65px; padding: 8px; text-align: center; border-radius: 6px; border: 1.5px solid #ccc;">
                         <span class="remove-btn" onclick="removeFromBucket(${index})">✕</span>
                     </div>
                 </div>
@@ -846,7 +885,7 @@
                     <td><span class="badge badge-low">${s.qty} nos.</span></td>
                     <td>
                         <div class="inline-stock-in">
-                            <input type="number" id="alertStock_${s.id}" min="1" placeholder="Qty" style="width: 60px; padding: 6px;">
+                            <input type="number" id="alertStock_${s.id}" min="1" placeholder="Qty" style="width: 70px; padding: 8px;">
                             <button class="btn btn-outline" onclick="receiveAlertStock('${s.id}')">Restock</button>
                         </div>
                     </td>
