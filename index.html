@@ -58,14 +58,14 @@
 
         .brand-section { display: flex; align-items: center; gap: 12px; }
 
+        /* Updated Logo Container */
         .logo-container {
             position: relative; width: 45px; height: 45px; border-radius: 8px;
             background-color: white; display: flex; justify-content: center; align-items: center;
-            cursor: pointer; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
         }
 
         .logo-container img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
-        .logo-upload-input { display: none; }
 
         .header-text h1 { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
         .header-text p { font-size: 12px; color: #bcccdc; }
@@ -156,6 +156,12 @@
             color: var(--text-main); padding: 8px 12px; font-size: 14px; border-radius: 6px;
         }
 
+        .btn-danger {
+            background-color: transparent; border: 1px solid var(--danger);
+            color: var(--danger); padding: 8px 12px; font-size: 14px; border-radius: 6px;
+        }
+        .btn-danger:hover { background-color: var(--danger); color: white; }
+
         .bucket-box {
             background: #f8fafc; border: 1px dashed var(--secondary-blue);
             border-radius: 8px; padding: 15px; margin-top: 15px; margin-bottom: 20px;
@@ -242,10 +248,10 @@
 
     <div class="top-header">
         <div class="brand-section">
-            <div class="logo-container" onclick="document.getElementById('logoUpload').click()" title="Click to change logo">
-                <img id="appLogo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjUwIj48cGF0aCBmaWxsPSIjMTUzZTdhIiBkPSJNMTAwIDAgTDAgMTAwIEw1MCAxNTAgTDUwIDI1MCBMMTAwIDIwMCBMMTUwIDI1MCBMMTUwIDE1MCBMMjAwIDEwMCBaIi8+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMDAgNTAgTDUwIDEwMCBMNzUgMTI1IEw3NSAxNzUgTDEwMCAxNTAgTDEyNSAxNzUgTDEyNSAxMjUgTDE1MCAxMDAgWiIvPjxwYXRoIGZpbGw9IiMxNTNlN2EiIGQ9Ik0xMDAgMTAwIEw3NSAxMjUgTDc1IDE1MCBMMTAwIDEyNSBMMTI1IDE1MCBMMTI1IDEyNSBaIi8+PHRleHQgeD0iMTAwIiB5PSIyNDAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMzMzMiPjx0c3BhbiBmaWxsPSJ3aGl0ZSI+4KS44KWH4KSyPC90c3Bhbj4gU0FJTDwvdGV4dD48L3N2Zz4=" alt="Logo">
+            <div class="logo-container">
+                <!-- Updated to use local logo.png -->
+                <img id="appLogo" src="logo.png" alt="Logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjUwIj48cGF0aCBmaWxsPSIjMTUzZTdhIiBkPSJNMTAwIDAgTDAgMTAwIEw1MCAxNTAgTDUwIDI1MCBMMTAwIDIwMCBMMTUwIDI1MCBMMTUwIDE1MCBMMjAwIDEwMCBaIi8+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMDAgNTAgTDUwIDEwMCBMNzUgMTI1IEw3NSAxNzUgTDEwMCAxNTAgTDEyNSAxNzUgTDEyNSAxMjUgTDE1MCAxMDAgWiIvPjxwYXRoIGZpbGw9IiMxNTNlN2EiIGQ9Ik0xMDAgMTAwIEw3NSAxMjUgTDc1IDE1MCBMMTAwIDEyNSBMMTI1IDE1MCBMMTI1IDEyNSBaIi8+PHRleHQgeD0iMTAwIiB5PSIyNDAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMzMzMiPjx0c3BhbiBmaWxsPSJ3aGl0ZSI+4KS44KWH4KSyPC90c3Bhbj4gU0FJTDwvdGV4dD48L3N2Zz4='">
             </div>
-            <input type="file" id="logoUpload" class="logo-upload-input" accept="image/png, image/jpeg" onchange="updateLogo(event)">
             
             <div class="header-text">
                 <h1><span class="bolt-icon">⚡</span>COB Spare Manager</h1>
@@ -289,7 +295,7 @@
                         </div>
                         <div class="form-group">
                             <label>Initial Quantity</label>
-                            <input type="number" id="addQty" min="0" required placeholder="e.g. 1">
+                            <input type="number" id="addQty" min="1" required placeholder="e.g. 1">
                         </div>
                         <div class="form-group">
                             <label>Low Stock Alert No.</label>
@@ -468,7 +474,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, orderBy, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         // ==========================================
         // ⚠️ PASTE YOUR FIREBASE CONFIG HERE ⚠️
@@ -522,7 +528,6 @@
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
             
-            // Find the corresponding buttons in both navigations to highlight them
             const desktopBtns = document.querySelectorAll('.desktop-nav .nav-btn');
             const mobileBtns = document.querySelectorAll('.bottom-nav-btn');
             
@@ -536,41 +541,46 @@
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
         }
 
-        window.updateLogo = function(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('appLogo').src = e.target.result;
-                    localStorage.setItem('sail_custom_logo', e.target.result);
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-        if (localStorage.getItem('sail_custom_logo')) {
-            document.getElementById('appLogo').src = localStorage.getItem('sail_custom_logo');
-        }
-
-        // --- ADD SPARE ---
+        // --- ADD SPARE WITH SMART MERGE ---
         document.getElementById('addSpareForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             if(!isFirebaseReady) return showToast('Firebase not configured correctly.', true);
             
-            const newSpare = {
-                name: document.getElementById('addName').value,
-                make: document.getElementById('addMake').value,
-                rating: document.getElementById('addRating').value,
-                location: document.getElementById('addLocation').value,
-                qty: parseInt(document.getElementById('addQty').value),
-                alertNum: parseInt(document.getElementById('addAlert').value),
-                desc: document.getElementById('addDesc').value,
-                createdAt: new Date().toISOString()
-            };
+            const nameInput = document.getElementById('addName').value.trim();
+            const makeInput = document.getElementById('addMake').value.trim();
+            const ratingInput = document.getElementById('addRating').value.trim();
+            const qtyInput = parseInt(document.getElementById('addQty').value);
+
+            // Check if matching spare exists (case-insensitive matching)
+            const existingSpare = spares.find(s => 
+                s.name.toLowerCase() === nameInput.toLowerCase() && 
+                s.make.toLowerCase() === makeInput.toLowerCase() && 
+                s.rating.toLowerCase() === ratingInput.toLowerCase()
+            );
 
             try {
-                await addDoc(collection(db, "spares"), newSpare);
+                if (existingSpare) {
+                    // Add to existing quantity
+                    await updateDoc(doc(db, "spares", existingSpare.id), { 
+                        qty: increment(qtyInput) 
+                    });
+                    showToast(`Match found! Quantity added to existing ${existingSpare.name}.`);
+                } else {
+                    // Create new spare
+                    const newSpare = {
+                        name: nameInput,
+                        make: makeInput,
+                        rating: ratingInput,
+                        location: document.getElementById('addLocation').value,
+                        qty: qtyInput,
+                        alertNum: parseInt(document.getElementById('addAlert').value),
+                        desc: document.getElementById('addDesc').value,
+                        createdAt: new Date().toISOString()
+                    };
+                    await addDoc(collection(db, "spares"), newSpare);
+                    showToast('New Spare Added Successfully');
+                }
                 e.target.reset();
-                showToast('Spare Added Successfully');
                 switchView('inventory');
             } catch (err) { 
                 console.error(err);
@@ -695,7 +705,7 @@
 
         document.getElementById('issueDate').valueAsDate = new Date();
 
-        // --- INVENTORY ---
+        // --- INVENTORY & DELETE ---
         window.renderInventory = function() {
             const term = document.getElementById('inventorySearch').value.toLowerCase();
             const filtered = spares.filter(s => 
@@ -728,9 +738,12 @@
                     <td>${s.location}</td>
                     <td><span class="badge ${badgeClass}">${s.qty} nos.</span></td>
                     <td>
-                        <div class="inline-stock-in">
-                            <input type="number" id="stock_${s.id}" min="1" placeholder="Qty">
-                            <button class="btn btn-outline" onclick="receiveStock('${s.id}')">+ Add</button>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <div class="inline-stock-in">
+                                <input type="number" id="stock_${s.id}" min="1" placeholder="Qty">
+                                <button class="btn btn-outline" onclick="receiveStock('${s.id}')">+ Add</button>
+                            </div>
+                            <button class="btn btn-danger" onclick="deleteSpare('${s.id}', '${s.name}')">🗑 Delete</button>
                         </div>
                     </td>
                 `;
@@ -749,7 +762,10 @@
                     <div class="spare-details">
                         <div class="detail-item"><span>Storage Loc.</span><strong>${s.location}</strong></div>
                     </div>
-                    <button class="btn btn-outline" style="width:100%;" onclick="promptMobileStockIn('${s.id}')">📥 Receive Stock</button>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-outline" style="flex: 1;" onclick="promptMobileStockIn('${s.id}')">📥 Add Stock</button>
+                        <button class="btn btn-danger" style="flex: 1;" onclick="deleteSpare('${s.id}', '${s.name}')">🗑 Delete</button>
+                    </div>
                 `;
                 cardList.appendChild(card);
             });
@@ -775,6 +791,16 @@
                 await updateDoc(doc(db, "spares", id), { qty: increment(qty) });
                 showToast('Stock Updated');
             } catch (e) { showToast('Error: ' + e.message, true); }
+        }
+
+        window.deleteSpare = async function(id, name) {
+            if (!confirm(`Are you sure you want to permanently delete "${name}" from the inventory? This cannot be undone.`)) return;
+            try {
+                await deleteDoc(doc(db, "spares", id));
+                showToast('Spare deleted permanently.');
+            } catch (e) {
+                showToast('Error deleting: ' + e.message, true);
+            }
         }
 
         // --- ALERTS ---
